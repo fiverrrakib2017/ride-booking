@@ -1,0 +1,8 @@
+[2026-12-26 11:34:20] Created ride RD-261226-A8D51D (id=1, fare=90)
+[2026-12-26 11:34:37] Created ride RD-261226-0A55CD (id=2, fare=79.78)
+[2026-12-26 11:34:40] Ride 1 updated searching -> cancelled
+[2026-12-26 11:34:43] Ride 2 updated searching -> cancelled
+[2026-12-26 11:50:16] Created ride RD-261226-0C3AF5 (id=3, fare=150)
+[2026-12-26 11:52:32] Ride 3 updated searching -> accepted
+[2026-12-26 11:52:34] Ride 3 updated accepted -> ongoing
+[2026-12-26 11:52:44] Ride 3 updated ongoing -> completed
