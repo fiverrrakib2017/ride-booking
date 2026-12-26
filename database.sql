@@ -84,7 +84,8 @@ CREATE TABLE IF NOT EXISTS ride_status_logs (
 
 INSERT IGNORE INTO users (id, full_name, phone, role) VALUES
 (1, 'ডেমো প্যাসেঞ্জার', '01700000001', 'rider_passenger'),
-(2, 'ডেমো রাইডার', '01700000002', 'driver');
+(2, 'ডেমো রাইডার', '01700000002', 'driver'),
+(3, 'অ্যাডমিন', '01700000003', 'admin');
 
 INSERT IGNORE INTO vehicle_types (id, code, name_bn, base_fare, per_km_rate, per_min_rate, min_fare, eta_min, seats) VALUES
 (1, 'bike',   'বাইক',       25.00, 12.00, 1.50,  50.00, 3, 1),
