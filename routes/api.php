@@ -1,5 +1,21 @@
 <?php
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Backend\Admin\AdminController;
-use App\Http\Controllers\Backend\Api\BkashSmsController;
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "api" middleware group. Make something great!
+|
+*/
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user();
+});
+use App\Http\Controllers\Backend\Api\StudentController;
+Route::get('/student/{code}', [StudentController::class, 'get_student_with_code']);

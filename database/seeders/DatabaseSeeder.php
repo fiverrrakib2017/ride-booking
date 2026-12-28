@@ -17,19 +17,17 @@ class DatabaseSeeder extends Seeder
         //     StudentSeeder::class
         // ]);
         \App\Models\Admin::create([
-            'name' => 'Rakib Mahmud',
+            'name' => 'Masud Rana',
             'email' => 'admin@gmail.com',
-            'username' => 'rakibas375',
-            'password' => Hash::make('12345678'),
+            'username' => 'admin',
+            'password' => Hash::make('adm1234'),
+        ]);
+        \App\Models\Admin::create([
+            'name' => 'Shafiul Bashar Sumon',
+            'email' => 'admin@futureictbd.com',
+            'username' => 'futureictbd',
+            'password' => Hash::make('futureictbd'),
         ]);
 
-        $this->call([
-            //AccountSeeder::class,
-            //MacVendorSeeder::class,
-            // PermissionSeeder::class,
-            // RoleSeeder::class,
-            // SuperAdminSeeder::class,
-            // NetworkDiagramSeeder::class,
-        ]);
     }
 }

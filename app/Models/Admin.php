@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-use Spatie\Permission\Traits\HasRoles;
+
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -10,10 +10,8 @@ use Laravel\Sanctum\HasApiTokens;
 
 class Admin extends Authenticatable
 {
-    use HasRoles,HasApiTokens, HasFactory, Notifiable;
-    protected $guarded = [];
-
-    protected $guard_name = 'admin';
+    use HasApiTokens, HasFactory, Notifiable;
+    //protected $guard = 'admin';
     /**
      * The attributes that are mass assignable.
      *
@@ -21,12 +19,8 @@ class Admin extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'username',
-        'phone',
         'email',
         'password',
-        'user_type',
-        'pop_id',
     ];
 
     /**
