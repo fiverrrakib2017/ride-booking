@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\RideController;
+use App\Http\Controllers\Backend\VehicleTypeController;
 use App\Http\Controllers\Frontend\RideBookingController;
 
 use Illuminate\Support\Facades\Artisan;
@@ -39,6 +40,11 @@ Route::group(['middleware' => 'admin'], function () {
     Route::post('/admin/rides/{ride}/update-control', [RideController::class, 'updateControl'])->name('admin.rides.update_control');
 
 
+    Route::get('/admin/vehicles', [VehicleTypeController::class, 'index'])->name('admin.vehicles.index');
+    Route::get('/admin/vehicles/data', [VehicleTypeController::class, 'listData'])->name('admin.vehicles.data');
+    Route::post('/admin/vehicles', [VehicleTypeController::class, 'store'])->name('admin.vehicles.store');
+    Route::post('/admin/vehicles/{vehicleType}', [VehicleTypeController::class, 'update'])->name('admin.vehicles.update');
+    Route::post('/admin/vehicles/{vehicleType}/toggle', [VehicleTypeController::class, 'toggleStatus'])->name('admin.vehicles.toggle');
 
     Route::get('/server-information', [AdminController::class, 'server_info'])->name('admin.server_info');
 });

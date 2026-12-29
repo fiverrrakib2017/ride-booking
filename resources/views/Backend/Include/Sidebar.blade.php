@@ -26,7 +26,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link sidebar-tab" data-target="tab-vehicles">
+                    <a href="{{ route('admin.vehicles.index') }}" class="nav-link sidebar-tab {{ ($route ?? '') == 'admin.vehicles.index' ? 'active' : '' }}" data-target="tab-vehicles">
                         <i class="nav-icon fas fa-car-side"></i>
                         <p>Vehicles & Fare Rates</p>
                     </a>

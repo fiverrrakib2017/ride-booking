@@ -60,8 +60,8 @@
                                     @endforeach
                                     <option value="custom" data-lat="" data-lng="" data-label="">ম্যাপ থেকে কাস্টম পিকআপ</option>
                                 </select>
-                                <input type="text" id="pickupAddress" class="form-control form-control-sm" placeholder="পিকআপ ঠিকানা">
-                                <div class="coord-text mt-1" id="pickupCoordText"></div>
+                                <input type="text" id="pickupAddress" class="form-control form-control-sm d-none" placeholder="পিকআপ ঠিকানা">
+                                <div class="coord-text mt-1 d-none" id="pickupCoordText"></div>
                             </div>
 
                             <div class="form-group">
@@ -77,8 +77,8 @@
                                     @endforeach
                                     <option value="custom" data-lat="" data-lng="" data-label="">ম্যাপ থেকে কাস্টম ড্রপ-অফ</option>
                                 </select>
-                                <input type="text" id="dropoffAddress" class="form-control form-control-sm" placeholder="ড্রপ-অফ ঠিকানা">
-                                <div class="coord-text mt-1" id="dropoffCoordText"></div>
+                                <input type="text" id="dropoffAddress" class="form-control form-control-sm d-none" placeholder="ড্রপ-অফ ঠিকানা">
+                                <div class="coord-text mt-1 d-none" id="dropoffCoordText"></div>
                             </div>
 
                             <label class="font-weight-bold text-sm mb-2">বাহন নির্বাচন করুন</label>
