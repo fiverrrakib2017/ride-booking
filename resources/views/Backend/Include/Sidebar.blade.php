@@ -19,9 +19,8 @@
                 </li>
 
                 <!-- Dispatch & Operations -->
-                <li class="nav-header">DISPATCH & OPERATIONS</li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link sidebar-tab" data-target="tab-rides">
+                    <a href="{{ route('admin.rides.index') }}" class="nav-link sidebar-tab" data-target="tab-rides">
                         <i class="nav-icon fas fa-route"></i>
                         <p>Ride Management</p>
                     </a>
@@ -40,7 +39,6 @@
                 </li>
 
                 <!-- Accounts & Monitoring -->
-                <li class="nav-header">ACCOUNTS & MONITORING</li>
                 <li class="nav-item">
                     <a href="#" class="nav-link sidebar-tab" data-target="tab-users">
                         <i class="nav-icon fas fa-users"></i>

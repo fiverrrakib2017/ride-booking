@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Backend\Admin;
+namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\VehicleType;
@@ -101,7 +101,7 @@ class AdminController extends Controller
         ]);
     }
 
-    
+
 
     public function logout(){
         Auth::guard('admin')->logout();
