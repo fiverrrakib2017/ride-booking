@@ -12,7 +12,7 @@
 
                 <!-- Overview -->
                 <li class="nav-item">
-                    <a href="#" class="nav-link {{ ($route ?? '') == 'admin.dashboard' ? 'active' : '' }}">
+                    <a href="{{ route('admin.dashboard') }}" class="nav-link {{ ($route ?? '') == 'admin.dashboard' ? 'active' : '' }}">
                         <i class="nav-icon fas fa-tachometer-alt"></i>
                         <p>Dashboard</p>
                     </a>
@@ -40,7 +40,7 @@
 
                 <!-- Accounts & Monitoring -->
                 <li class="nav-item">
-                    <a href="#" class="nav-link sidebar-tab" data-target="tab-users">
+                    <a href="{{ route('admin.users.index') }}" class="nav-link sidebar-tab {{ ($route ?? '') == 'admin.users.index' ? 'active' : '' }}" data-target="tab-users">
                         <i class="nav-icon fas fa-users"></i>
                         <p>Users & Drivers</p>
                     </a>
