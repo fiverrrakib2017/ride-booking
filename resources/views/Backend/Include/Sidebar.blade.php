@@ -32,7 +32,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link sidebar-tab" data-target="tab-locations">
+                    <a href="{{ route('admin.locations.index') }}" class="nav-link sidebar-tab {{ ($route ?? '') == 'admin.locations.index' ? 'active' : '' }}" data-target="tab-locations">
                         <i class="nav-icon fas fa-map-marker-alt"></i>
                         <p>Locations & Zones</p>
                     </a>

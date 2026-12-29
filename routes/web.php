@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\RideController;
+use App\Http\Controllers\Backend\LocationController;
 use App\Http\Controllers\Backend\VehicleTypeController;
 use App\Http\Controllers\Frontend\RideBookingController;
 
@@ -45,6 +46,14 @@ Route::group(['middleware' => 'admin'], function () {
     Route::post('/admin/vehicles', [VehicleTypeController::class, 'store'])->name('admin.vehicles.store');
     Route::post('/admin/vehicles/{vehicleType}', [VehicleTypeController::class, 'update'])->name('admin.vehicles.update');
     Route::post('/admin/vehicles/{vehicleType}/toggle', [VehicleTypeController::class, 'toggleStatus'])->name('admin.vehicles.toggle');
+
+
+
+    Route::get('/admin/locations', [LocationController::class, 'index'])->name('admin.locations.index');
+    Route::get('/admin/locations/data', [LocationController::class, 'listData'])->name('admin.locations.data');
+    Route::post('/admin/locations', [LocationController::class, 'store'])->name('admin.locations.store');
+    Route::post('/admin/locations/{location}', [LocationController::class, 'update'])->name('admin.locations.update');
+    Route::delete('/admin/locations/{location}', [LocationController::class, 'destroy'])->name('admin.locations.destroy');
 
     Route::get('/server-information', [AdminController::class, 'server_info'])->name('admin.server_info');
 });
