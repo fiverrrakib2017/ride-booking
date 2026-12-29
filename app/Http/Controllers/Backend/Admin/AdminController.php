@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\VehicleType;
 use App\Models\Location;
 use App\Models\User;
+use App\Models\Ride;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -100,105 +101,7 @@ class AdminController extends Controller
         ]);
     }
 
-    public function storeRide(Request $request)
-    {
-        $validated = $request->validate([
-            'passenger_id'    => 'required|exists:users,id',
-            'driver_id'       => 'nullable|exists:users,id',
-            'vehicle_type_id' => 'required|exists:vehicle_types,id',
-            'pickup_address'  => 'required|string|max:255',
-            'pickup_lat'      => 'required|numeric|between:-90,90',
-            'pickup_lng'      => 'required|numeric|between:-180,180',
-            'dropoff_address' => 'required|string|max:255',
-            'dropoff_lat'     => 'required|numeric|between:-90,90',
-            'dropoff_lng'     => 'required|numeric|between:-180,180',
-            'distance_km'     => 'required|numeric|min:0.1',
-            'duration_min'    => 'required|integer|min:1',
-            'payment_method'  => 'required|in:cash,bkash,nagad,piprapay',
-        ]);
-
-        $vehicle = VehicleType::findOrFail($validated['vehicle_type_id']);
-
-        $distanceFare  = round((float) $validated['distance_km'] * (float) $vehicle->per_km_rate, 2);
-        $timeFare      = round((int) $validated['duration_min'] * (float) $vehicle->per_min_rate, 2);
-        $rawFare       = (float) $vehicle->base_fare + $distanceFare + $timeFare;
-        $estimatedFare = round(max($rawFare, (float) $vehicle->min_fare), 2);
-
-        $ride = DB::transaction(function () use ($validated, $vehicle, $distanceFare, $timeFare, $estimatedFare) {
-            $status = !empty($validated['driver_id']) ? 'accepted' : 'searching';
-
-            $ride = Ride::create([
-                'ride_code'          => 'PTH-' . strtoupper(Str::random(6)),
-                'client_request_key' => (string) Str::uuid(),
-                'passenger_id'       => $validated['passenger_id'],
-                'driver_id'          => $validated['driver_id'] ?? null,
-                'vehicle_type_id'    => $vehicle->id,
-                'pickup_address'     => $validated['pickup_address'],
-                'pickup_lat'         => $validated['pickup_lat'],
-                'pickup_lng'         => $validated['pickup_lng'],
-                'dropoff_address'    => $validated['dropoff_address'],
-                'dropoff_lat'        => $validated['dropoff_lat'],
-                'dropoff_lng'        => $validated['dropoff_lng'],
-                'distance_km'        => $validated['distance_km'],
-                'duration_min'       => $validated['duration_min'],
-                'base_fare'          => $vehicle->base_fare,
-                'distance_fare'      => $distanceFare,
-                'time_fare'          => $timeFare,
-                'estimated_fare'     => $estimatedFare,
-                'payment_method'     => $validated['payment_method'],
-                'payment_status'     => 'unpaid',
-                'status'             => $status,
-            ]);
-
-            RideStatusLog::create([
-                'ride_id'     => $ride->id,
-                'from_status' => null,
-                'to_status'   => $status,
-                'changed_by'  => auth()->guard('admin')->id(),
-                'note'        => 'Ride created from dashboard',
-            ]);
-
-            return $ride;
-        });
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Ride created successfully.',
-            'ride'    => $ride,
-        ], 201);
-    }
-
-    public function updateRideStatus(Request $request, Ride $ride)
-    {
-        $validated = $request->validate([
-            'status' => 'required|in:quoted,searching,accepted,ongoing,completed,cancelled',
-        ]);
-
-        $fromStatus = $ride->status;
-        $toStatus   = $validated['status'];
-
-        DB::transaction(function () use ($ride, $fromStatus, $toStatus) {
-            $update = ['status' => $toStatus];
-            if ($toStatus === 'completed' && $ride->final_fare === null) {
-                $update['final_fare'] = $ride->estimated_fare;
-            }
-            $ride->update($update);
-
-            RideStatusLog::create([
-                'ride_id'     => $ride->id,
-                'from_status' => $fromStatus,
-                'to_status'   => $toStatus,
-                'changed_by'  => auth()->guard('admin')->id(),
-                'note'        => 'Status updated from dashboard AJAX',
-            ]);
-        });
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Ride status updated.',
-            'status'  => $ride->status,
-        ]);
-    }
+    
 
     public function logout(){
         Auth::guard('admin')->logout();
